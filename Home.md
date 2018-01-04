@@ -43,6 +43,8 @@ To restart a service: `sv restart ~/service/<service>`. To restart all services:
 
 ### [API](http://github.com/cpan-testers/cpantesters-api)
 
+The API is load balanced by [Fastly](http://fastly.com). Every web app is proxied via an Apache server running on the same machine.
+
 * Daemons
     * `api` - Read/write CPAN Testers data
     * `legacy-metabase` - Shim for Metabase clients to write test reports
@@ -66,7 +68,9 @@ See `beam list` for a list of backend processes.
 
 ### [Web](http://github.com/cpan-testers/cpantesters-web)
 
-In beta (<http://beta.cpantesters.org>)
+In beta (<http://beta.cpantesters.org>).
+
+Every web daemon is proxied via an Apache server running on the same machine.
 
 * Daemons
     * `web-beta` - Run beta testing web app
