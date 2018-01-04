@@ -27,6 +27,8 @@ All service daemons are run with [runit](http://smarden.org/runit/index.html) in
 
 To restart a service: `sv restart ~/service/<service>`. To restart all services: `sv restart ~/service/*`.
 
+All services are logged to `~/service/<service>/log/current`.
+
 ### Legacy Backend
 
 * Handles
@@ -83,3 +85,19 @@ Every web daemon is proxied via an Apache server running on the same machine.
 ## Rex
 
 Read the documentation for the Rex tasks by using `perldoc Rexfile`. Install Rex using `cpan Rex`.
+
+## Monitors
+
+The system is monitored on <http://status.cpantesters.org>. Users in [CPAN Testers Github Org](http://github.com/cpan-testers) can log in to Grafana at <http://status.cpantesters.org/grafana>.
+
+### [Reports Dashboard](http://status.cpantesters.org/grafana/dashboard/db/reports)
+
+This dashboard shows if report processing jobs are being added and finished. Report processing jobs are added when a new test report is written. Report processing jobs are finished by the `minion` daemon on Backend servers.
+
+* Diagnostics
+    * If report jobs are not being added, try restarting the `legacy-metabase` daemon.
+    * If report jobs are not being finished, try restarting the `minion` daemon.
+
+### [Web/DB Dashboard](http://status.cpantesters.org/grafana/dashboard/db/web-db)
+
+This dashboard shows the response times for all the web applications, and the amount of work the MySQL database is doing.
