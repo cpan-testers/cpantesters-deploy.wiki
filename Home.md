@@ -1,6 +1,10 @@
 
 ## Servers
 
+All servers are set up with a `cpantesters` user which runs the CPAN Testers services and cron jobs. All users on all machines are allowed to use `sudo` to become `cpantesters` (`sudo -u cpantesters -i`) to run commands.
+
+*Note:* The database server is donated by ServerCentral, but is not globally available via SSH, and is such not listed here. Contact Doug Bell (`doug@preaction.me`), Zach Dykstra (`zdykstra@servercentral.com`), or Phil Doroff `pdoroff@servercentral.com` for any issues with the database server.
+
 ### cpantesters3.dh.bytemark.co.uk
 
 Billing contact: Mark Keating (Enlightened Perl Organization)  
@@ -19,7 +23,7 @@ Support contact: David Cantrell
 ### monitor.preaction.me
 
 Billing contact: Donated by Doug Bell  
-Support contact: Doug Bell
+Support contact: Doug Bell (doug@preaction.me)
 
 ## Services
 
@@ -28,6 +32,8 @@ All service daemons are run with [runit](http://smarden.org/runit/index.html) in
 To restart a service: `sv restart ~/service/<service>`. To restart all services: `sv restart ~/service/*`. If the restart has a timeout, you can kill the `runsv <service>` process and it will be automatically restarted (by the `runsvdir` process).
 
 All services are logged to `~/service/<service>/log/current`.
+
+There is now a Rex task to easily restart services on multiple machines. See [Rex](#Rex) below.
 
 ### Legacy Backend
 
@@ -50,6 +56,7 @@ The API is load balanced by [Fastly](http://fastly.com). Every web app is proxie
 * Daemons
     * `api` - Read/write CPAN Testers data
     * `legacy-metabase` - Shim for Metabase clients to write test reports
+    * `broker` - Message broker for websocket messaging (for now, see https://github.com/cpan-testers/cpantesters-api/issues/21)
 * Handles
     * Writing incoming test reports
     * Legacy Metabase API
@@ -85,6 +92,16 @@ Every web daemon is proxied via an Apache server running on the same machine.
 ## Rex
 
 Read the documentation for the Rex tasks by using `perldoc Rexfile`. Install Rex using `cpan Rex`.
+
+See all the objects inside the Rexfile by using `rex -T`. This helps you pick which groups (`-g`), environments (`-E`), hosts (`-H`), and tasks to use.
+
+### Restart services
+
+* Restart all services on all machines: `rex service`
+* Restart all API services: `rex -g api service`
+* Show the status of all services: `rex service --command=status`
+* Restart only `minion` and `broker` services: `rex service --services=minion,broker`
+* Force restart if the restart fails: `rex service --force=1`
 
 ## Monitors
 
