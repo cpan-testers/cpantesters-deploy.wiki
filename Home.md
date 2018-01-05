@@ -33,7 +33,7 @@ To restart a service: `sv restart ~/service/<service>`. To restart all services:
 
 All services are logged to `~/service/<service>/log/current`.
 
-There is now a Rex task to easily restart services on multiple machines. See [Rex](#Rex) below.
+There is now a Rex task to easily restart services on multiple machines. See [Rex](#rex) below.
 
 ### Legacy Backend
 
