@@ -25,7 +25,7 @@ Support contact: Doug Bell
 
 All service daemons are run with [runit](http://smarden.org/runit/index.html) in the `cpantesters` user home directory (`~/service`).
 
-To restart a service: `sv restart ~/service/<service>`. To restart all services: `sv restart ~/service/*`.
+To restart a service: `sv restart ~/service/<service>`. To restart all services: `sv restart ~/service/*`. If the restart has a timeout, you can kill the `runsv <service>` process and it will be automatically restarted (by the `runsvdir` process).
 
 All services are logged to `~/service/<service>/log/current`.
 
