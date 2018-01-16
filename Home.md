@@ -47,7 +47,7 @@ There is now a Rex task to easily restart services on multiple machines. See [Re
 ### Legacy Webapp
 
 * Hosted on
-    * cpantesters3.dh.bytemark.co.uk
+    * cpantesters3.dh.bytemark.co.uk (www.cpantesters.org)
 
 ### [API](http://github.com/cpan-testers/cpantesters-api)
 
@@ -63,6 +63,7 @@ The API is load balanced by [Fastly](http://fastly.com). Every web app is proxie
 * Hosted on
     * cpantesters3.dh.bytemark.co.uk (api-1.cpantesters.org)
     * cpantesters1.barnyard.co.uk (api-2.cpantesters.org)
+    * cpantesters4.dh.bytemark.co.uk (api-3.cpantesters.org)
 
 ### [Backend](http://github.com/cpan-testers/cpantesters-backend)
 
@@ -87,7 +88,33 @@ Every web daemon is proxied via an Apache server running on the same machine.
     * Future web app
     * Experiments in visualizations
 * Hosted on
-    * cpantesters3.dh.bytemark.co.uk
+    * cpantesters3.dh.bytemark.co.uk (beta.cpantesters.org)
+
+### CPAN Mirror
+
+A CPAN mirror holds modules for Perl users to install. CPAN Testers also uses this to build a database of CPAN uploads which is made available via the [CPAN Testers API](http://api.cpantesters.org).
+
+CPAN Testers is a tier-1 CPAN mirror, so we are expected to have a stable mirror.
+
+* Daemons
+    * `rrr-client` - Syncs CPAN modules from PAUSE intelligently via `rsync` files
+    * `apache` - Document root: /home/cpan/CPAN
+* Hosted on
+    * cpantesters4.dh.bytemark.co.uk (cpan.cpantesters.org)
+
+### BackPAN Mirror
+
+A BackPAN mirror holds all releases that have ever been released to CPAN, even ones that have been deleted from PAUSE.
+
+* Daemons
+    * `apache` - document root: /home/cpan/BACKPAN
+* Processes
+    * /home/cpan/bin/backend.sh
+        * Run by cron as the `cpan` user
+        * Log: /home/cpan/var/log/backpan.log
+        * Lock: /home/cpan/var/run/backpan.lock
+* Hosted on
+    * cpantesters4.dh.bytemark.co.uk (backpan.cpantesters.org)
 
 ## Rex
 
