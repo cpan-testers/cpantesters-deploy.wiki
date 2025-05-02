@@ -15,11 +15,6 @@ Support contact: support@bytemark.co.uk
 Billing contact: Donated by Bytemark  
 Support contact: support@bytemark.co.uk
 
-### cpantesters1.barnyard.co.uk
-
-Billing contact: Donated by David Cantrell  
-Support contact: David Cantrell
-
 ### monitor.preaction.me
 
 Billing contact: Donated by Doug Bell  
